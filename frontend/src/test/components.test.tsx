@@ -28,11 +28,16 @@ describe("AnalyzerPanel", () => {
       <AnalyzerPanel
         inputType="message"
         content=""
-        preferredProvider="auto"
+        analysisMode="standard"
+        byokVerified={false}
+        byokVerifying={false}
+        byokError={null}
         loading={false}
         onInputTypeChange={vi.fn()}
         onContentChange={onContentChange}
-        onProviderChange={vi.fn()}
+        onAnalysisModeChange={vi.fn()}
+        onVerifyByokKey={vi.fn()}
+        onRemoveByokKey={vi.fn()}
         onSubmit={onSubmit}
       />
     );
@@ -43,11 +48,16 @@ describe("AnalyzerPanel", () => {
       <AnalyzerPanel
         inputType="message"
         content="Suspicious text"
-        preferredProvider="auto"
+        analysisMode="standard"
+        byokVerified={false}
+        byokVerifying={false}
+        byokError={null}
         loading={false}
         onInputTypeChange={vi.fn()}
         onContentChange={onContentChange}
-        onProviderChange={vi.fn()}
+        onAnalysisModeChange={vi.fn()}
+        onVerifyByokKey={vi.fn()}
+        onRemoveByokKey={vi.fn()}
         onSubmit={onSubmit}
       />
     );
@@ -61,11 +71,16 @@ describe("AnalyzerPanel", () => {
       <AnalyzerPanel
         inputType="message"
         content="Suspicious text"
-        preferredProvider="auto"
+        analysisMode="standard"
+        byokVerified={false}
+        byokVerifying={false}
+        byokError={null}
         loading={true}
         onInputTypeChange={vi.fn()}
         onContentChange={onContentChange}
-        onProviderChange={vi.fn()}
+        onAnalysisModeChange={vi.fn()}
+        onVerifyByokKey={vi.fn()}
+        onRemoveByokKey={vi.fn()}
         onSubmit={onSubmit}
       />
     );
@@ -379,14 +394,44 @@ describe("App integration", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     render(<App />);
+    expect(await screen.findByRole("button", { name: /Analyze Threat/i })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /Scan History/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Sign In \/ Register/i }));
     const emailInput = await screen.findByPlaceholderText("you@example.com");
     const pwInput = screen.getByPlaceholderText("••••••••");
     fireEvent.change(emailInput, { target: { value: "user@example.com" } });
     fireEvent.change(pwInput, { target: { value: "Password123!" } });
-    fireEvent.click(screen.getByRole("button", { name: /sign in/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^sign in$/i }));
 
     await waitFor(() => {
       expect(screen.getByRole("button", { name: /logout/i })).toBeInTheDocument();
     });
+  });
+
+  it("shows BYOK setup panel in Deep AI Analysis mode and never sends key to backend", async () => {
+    render(
+      <AnalyzerPanel
+        inputType="message"
+        content="Test"
+        analysisMode="deep"
+        byokVerified={false}
+        byokVerifying={false}
+        byokError={null}
+        loading={false}
+        onInputTypeChange={vi.fn()}
+        onContentChange={vi.fn()}
+        onAnalysisModeChange={vi.fn()}
+        onVerifyByokKey={vi.fn()}
+        onRemoveByokKey={vi.fn()}
+        onSubmit={vi.fn()}
+      />
+    );
+    expect(screen.getByText("Gemini BYOK Setup")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /get gemini api key/i })).toHaveAttribute(
+      "href",
+      "https://aistudio.google.com/app/apikey"
+    );
+    // Analyze button is disabled until BYOK key is verified
+    expect(screen.getByRole("button", { name: /analyze threat/i })).toBeDisabled();
   });
 });

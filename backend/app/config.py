@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -16,7 +17,8 @@ class Settings(BaseSettings):
     # PostgreSQL connection string (asyncpg for FastAPI)
     DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/ai_scam_shield"
 
-    # AI Provider keys & models (used in Phase 2)
+    # AI Provider keys & models (optional dev/testing; disabled in production)
+    ENABLE_AI_PROVIDERS: bool = False
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     META_API_KEY: str = ""
@@ -29,6 +31,7 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 60
     COOKIE_SECURE: bool = False
+    COOKIE_SAMESITE: Literal["lax", "strict", "none"] = "lax"
     RATE_LIMIT_AUTH_PER_MIN: int = 10
     RATE_LIMIT_ANALYZE_PER_MIN: int = 20
     MAX_REQUEST_BYTES: int = 65536
@@ -47,6 +50,8 @@ def get_settings() -> Settings:
 
 def validate_production_settings(settings: Settings) -> None:
     """Fail fast if production is started with insecure defaults."""
+    if settings.COOKIE_SAMESITE.lower() == "none" and not settings.COOKIE_SECURE:
+        raise RuntimeError("COOKIE_SECURE must be True when COOKIE_SAMESITE is 'none'.")
     if settings.ENVIRONMENT.lower() == "production":
         if (
             not settings.JWT_SECRET_KEY

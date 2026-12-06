@@ -66,3 +66,42 @@ class RiskAssessmentEngine:
             redactions=redaction,
             provider_used=provider_used,
         )
+
+    def assess_deterministic(
+        self,
+        findings: list[HeuristicFinding],
+        redaction: RedactionSummary,
+    ) -> ScamAnalysisResult:
+        """Assess risk using deterministic heuristics only (no external AI)."""
+        score = self.compute_score(0, findings)
+        verdict = self.score_to_verdict(score)
+        evidence = list(dict.fromkeys(f.description for f in findings))
+
+        if verdict == "scam":
+            summary = "High-risk scam indicators detected by deterministic security rules."
+            actions = [
+                "Do not click any links, reply, or share credentials/OTP.",
+                "Block the sender and report the message.",
+            ]
+        elif verdict == "suspicious":
+            summary = "Suspicious indicators detected by deterministic security rules."
+            actions = [
+                "Exercise caution and verify the sender through an official channel.",
+                "Do not share sensitive information or send payments.",
+            ]
+        else:
+            summary = "No high-risk deterministic scam indicators were detected."
+            actions = [
+                "Remain cautious with unexpected requests or unfamiliar links.",
+            ]
+
+        return ScamAnalysisResult(
+            verdict=verdict,
+            risk_score=score,
+            summary=summary,
+            evidence=evidence,
+            recommended_actions=actions,
+            heuristic_findings=findings,
+            redactions=redaction,
+            provider_used="deterministic-only",
+        )

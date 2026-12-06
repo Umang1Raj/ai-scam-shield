@@ -10,7 +10,8 @@ import {
   logoutUser,
   registerUser,
 } from "./api/client";
-import { AnalyzerPanel } from "./components/AnalyzerPanel";
+import { runGeminiDeepAnalysis, verifyGeminiKey } from "./api/geminiByok";
+import { AnalyzerPanel, type AnalysisMode } from "./components/AnalyzerPanel";
 import { AuthPanel } from "./components/AuthPanel";
 import { EvidencePanel } from "./components/EvidencePanel";
 import { HeaderBar } from "./components/HeaderBar";
@@ -21,7 +22,6 @@ import type {
   AuthUser,
   HealthResponse,
   InputType,
-  ProviderPreference,
   ScamAnalysisResult,
   ScanHistoryItem,
   SecurityAuditItem,
@@ -32,6 +32,7 @@ export default function App() {
   const [authChecked, setAuthChecked] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [showAuthPanel, setShowAuthPanel] = useState(false);
 
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [healthError, setHealthError] = useState<string | null>(null);
@@ -39,7 +40,12 @@ export default function App() {
 
   const [inputType, setInputType] = useState<InputType>("message");
   const [content, setContent] = useState("");
-  const [preferredProvider, setPreferredProvider] = useState<ProviderPreference | "auto">("auto");
+  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>("standard");
+
+  // BYOK Gemini key: held strictly in React state (memory-only)
+  const [byokKey, setByokKey] = useState<string | null>(null);
+  const [byokVerifying, setByokVerifying] = useState(false);
+  const [byokError, setByokError] = useState<string | null>(null);
 
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzeError, setAnalyzeError] = useState<string | null>(null);
@@ -108,15 +114,23 @@ export default function App() {
   useEffect(() => {
     loadHealth();
     fetchCurrentUser()
-      .then((u) => setUser(u))
-      .catch(() => setUser(null))
+      .then((u) => {
+        setUser(u);
+        if (!u) setByokKey(null);
+      })
+      .catch(() => {
+        setUser(null);
+        setByokKey(null);
+      })
       .finally(() => setAuthChecked(true));
   }, [loadHealth]);
 
   useEffect(() => {
     if (user) {
-      loadHistory(0);
-      loadAudit(0);
+      if (user) {
+        loadHistory(0);
+        loadAudit(0);
+      }
     }
   }, [user, loadHistory, loadAudit]);
 
@@ -129,6 +143,7 @@ export default function App() {
           ? await loginUser(email, password)
           : await registerUser(email, password);
       setUser(loggedIn);
+      setShowAuthPanel(false);
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : "Authentication failed");
     } finally {
@@ -139,9 +154,31 @@ export default function App() {
   const handleLogout = async () => {
     await logoutUser();
     setUser(null);
+    setByokKey(null);
+    setByokError(null);
+    setAnalysisMode("standard");
     setResult(null);
     setHistoryItems([]);
     setAuditItems([]);
+  };
+
+  const handleVerifyByokKey = async (rawKey: string) => {
+    setByokVerifying(true);
+    setByokError(null);
+    try {
+      await verifyGeminiKey(rawKey);
+      setByokKey(rawKey.trim());
+    } catch (err) {
+      setByokKey(null);
+      setByokError(err instanceof Error ? err.message : "Key verification failed");
+    } finally {
+      setByokVerifying(false);
+    }
+  };
+
+  const handleRemoveByokKey = () => {
+    setByokKey(null);
+    setByokError(null);
   };
 
   const handleAnalyze = async (e: React.FormEvent) => {
@@ -151,14 +188,37 @@ export default function App() {
     setAnalyzing(true);
     setAnalyzeError(null);
     try {
-      const res = await analyzeContent({
+      // Always run deterministic backend analysis first (never sends BYOK key)
+      const deterministicRes = await analyzeContent({
         content: content.trim(),
         input_type: inputType,
-        ...(preferredProvider !== "auto" ? { preferred_provider: preferredProvider } : {}),
       });
-      setResult(res);
-      loadHistory(0);
-      loadAudit(0);
+
+      if (analysisMode === "deep" && byokKey) {
+        try {
+          const deepRes = await runGeminiDeepAnalysis(
+            byokKey,
+            content.trim(),
+            inputType,
+            deterministicRes
+          );
+          setResult(deepRes);
+        } catch (deepErr) {
+          setResult(deterministicRes);
+          setAnalyzeError(
+            deepErr instanceof Error
+              ? `${deepErr.message} Showing Standard Analysis results.`
+              : "Deep AI Analysis failed. Showing Standard Analysis results."
+          );
+        }
+      } else {
+        setResult(deterministicRes);
+      }
+
+      if (user) {
+        loadHistory(0);
+        loadAudit(0);
+      }
     } catch (err) {
       setAnalyzeError(err instanceof Error ? err.message : "Analysis failed");
     } finally {
@@ -178,39 +238,58 @@ export default function App() {
       />
 
       <main className="main-content">
-        {!authChecked ? (
+        <AnalyzerPanel
+          inputType={inputType}
+          content={content}
+          analysisMode={analysisMode}
+          byokVerified={Boolean(byokKey)}
+          byokVerifying={byokVerifying}
+          byokError={byokError}
+          loading={analyzing}
+          onInputTypeChange={setInputType}
+          onContentChange={setContent}
+          onAnalysisModeChange={setAnalysisMode}
+          onVerifyByokKey={handleVerifyByokKey}
+          onRemoveByokKey={handleRemoveByokKey}
+          onSubmit={handleAnalyze}
+        />
+
+        {analyzeError && (
+          <div className="error-banner" role="alert">
+            <AlertCircle size={18} />
+            <span>{analyzeError}</span>
+          </div>
+        )}
+
+        {result && (
+          <div className="results-stack">
+            <RiskGaugeCard result={result} />
+            <EvidencePanel result={result} />
+          </div>
+        )}
+
+        {!user ? (
           <section className="panel">
-            <p className="empty-note">Checking session...</p>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
+              <p className="empty-note" style={{ margin: 0 }}>
+                Sign in or register to save and view your personal Scan History and Security Audit Logs.
+              </p>
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setShowAuthPanel((prev) => !prev)}
+              >
+                {showAuthPanel ? "Hide Sign In" : "Sign In / Register"}
+              </button>
+            </div>
+            {showAuthPanel && (
+              <div style={{ marginTop: "1rem" }}>
+                <AuthPanel onAuthSuccess={handleAuth} loading={authLoading} error={authError} />
+              </div>
+            )}
           </section>
-        ) : !user ? (
-          <AuthPanel onAuthSuccess={handleAuth} loading={authLoading} error={authError} />
         ) : (
           <>
-            <AnalyzerPanel
-              inputType={inputType}
-              content={content}
-              preferredProvider={preferredProvider}
-              loading={analyzing}
-              onInputTypeChange={setInputType}
-              onContentChange={setContent}
-              onProviderChange={setPreferredProvider}
-              onSubmit={handleAnalyze}
-            />
-
-            {analyzeError && (
-              <div className="error-banner" role="alert">
-                <AlertCircle size={18} />
-                <span>{analyzeError}</span>
-              </div>
-            )}
-
-            {result && (
-              <div className="results-stack">
-                <RiskGaugeCard result={result} />
-                <EvidencePanel result={result} />
-              </div>
-            )}
-
             <ScanHistoryTable
               items={historyItems}
               total={historyTotal}

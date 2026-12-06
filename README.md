@@ -20,7 +20,7 @@ Online scams—spanning UPI/banking fraud, executive/government impersonation, f
 - **Frontend:** React 19, TypeScript, Vite, Lucide Icons, Vitest + React Testing Library
 - **Backend:** Python 3.13, FastAPI, SQLAlchemy (AsyncEngine + `asyncpg`), Alembic, Pydantic
 - **Database:** PostgreSQL (Neon)
-- **AI Provider:** Google Gemini (`google-genai` Interactions API; Meta Llama adapter retained as optional fallback)
+- **Detection Mode:** API-independent deterministic engine in production (`provider_used: "deterministic-only"`, no external AI API keys required from visitors); optional Google Gemini (`google-genai`) integration retained for local development/testing.
 
 ## Architecture Overview
 ```text
@@ -91,6 +91,12 @@ Open `http://localhost:5173`.
   ```bash
   cd frontend && npm test && npm run build
   ```
+
+## Standard vs. Deep AI Analysis (BYOK)
+- **Standard Analysis (Default):** Runs 100% locally on our FastAPI backend using deterministic security heuristics (`MessageHeuristicAnalyzer`, `ImpersonationDetector`, `ContextAnalyzer`, `URLHeuristicAnalyzer`, `RiskAssessmentEngine`). Requires no API key and makes no external AI calls.
+- **Deep AI Analysis (Optional BYOK):** Users may optionally supply their own Google Gemini API key ([Get a Gemini API Key](https://aistudio.google.com/app/apikey)).
+  - **Privacy & Key Lifetime:** The user's key is held **strictly in browser memory** (never stored in `localStorage`, `sessionStorage`, `IndexedDB`, cookies, or the database, and **never** sent to our FastAPI backend). It is cleared on logout, session expiry, tab closure, or page reload.
+  - **Google Processing:** Deep Analysis requests are sent directly from the user's browser to Google's Gemini API and are processed by Google under your API key. Deterministic high-severity findings cannot be downgraded by AI output.
 
 ## Known Limitations
 - In-memory rate limiting and JWT revocation (`_revoked_jtis`) are single-process; multi-worker production deployments should use Redis.

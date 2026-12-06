@@ -1,0 +1,438 @@
+{
+  "version": "1.0.0",
+  "records": [
+    {
+      "id": "KB_UPI_COLLECT_001",
+      "category": "UPI and digital payment scams",
+      "subcategory": "UPI collect request / PIN-to-receive fraud",
+      "description": "Scammer sends a UPI collect request or QR code claiming the victim must enter their UPI PIN to receive money or a refund.",
+      "indicators": {
+        "upi_context": [
+          "\\bupi\\b",
+          "\\bupi\\s+pin\\b",
+          "\\bcollect\\s+request\\b",
+          "\\bgpay\\b|\\bphonepe\\b|\\bpaytm\\b|\\bbhim\\b",
+          "\\bqr\\s*code\\b"
+        ],
+        "receive_or_pin_lure": [
+          "\\benter\\s+(?:your\\s+)?upi\\s*pin\\s+to\\s+(?:receive|get|claim|accept)\\b",
+          "\\bscan\\s+(?:this\\s+)?qr\\s*(?:code)?\\s+(?:.*\\b)?to\\s+(?:receive|get|claim)\\b",
+          "\\bqr\\s*(?:code)?\\b.*\\b(?:credits?|receive)\\s+to\\s+(?:your\\s+)?account\\b",
+          "\\bapprove\\s+(?:the\\s+)?collect\\s+request\\s+to\\s+(?:receive|get)\\b",
+          "\\baccept\\s+(?:the\\s+)?(?:payment\\s+)?request\\s+to\\s+(?:receive|send\\s+it\\s+back)\\b",
+          "\\bsent\\s+(?:you\\s+)?.*\\bby\\s+mistake\\b",
+          "\\bpin\\s+to\\s+receive\\s+(?:money|refund|cashback|amount)\\b"
+        ]
+      },
+      "required_combinations": [
+        ["upi_context", "receive_or_pin_lure"]
+      ],
+      "exclude_patterns": [
+        "\\bnever\\s+enter\\s+(?:your\\s+)?upi\\s*pin\\s+to\\s+receive\\b",
+        "\\bdo\\s+not\\s+enter\\s+(?:your\\s+)?upi\\s*pin\\b"
+      ],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: Your OLX buyer has sent Rs 5000. Approve the UPI collect request and enter your UPI PIN to receive the money."
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: You have paid Rs 500 to Merchant via UPI. Never enter your UPI PIN to receive money."
+      ],
+      "explanation": "Legitimate UPI payments never require you to enter your UPI PIN or scan a QR code to receive money.",
+      "recommended_action": "Decline the collect request immediately and never enter your UPI PIN to receive funds.",
+      "verification_status": "illustrative_pattern"
+    },
+    {
+      "id": "KB_BANKING_CARD_001",
+      "category": "Banking and credit/debit card scams",
+      "subcategory": "Card block / reward points expiry phishing",
+      "description": "Fake bank alert claiming a debit/credit card is blocked or reward points are expiring, urging the user to click a link or share card details.",
+      "indicators": {
+        "bank_card_context": [
+          "\\b(?:debit|credit)\\s+card\\b",
+          "\\bbank\\s+account\\b",
+          "\\bnet\\s*banking\\b",
+          "\\bcredit\\s+card\\s+points\\b|\\breward\\s+points\\b"
+        ],
+        "threat_or_expiry": [
+          "\\b(?:blocked|suspended|deactivated|frozen|restricted)\\b",
+          "\\bexpir(?:e|ing|ed)\\s+(?:today|tonight|soon|in\\s+\\d+\\s+hours)\\b"
+        ],
+        "action_lure": [
+          "\\bclick\\s+(?:here|the\\s+link|below)\\b",
+          "\\bupdate\\s+(?:your\\s+)?(?:card|kyc|pan|details)\\b",
+          "\\bupdate\\s+at\\s+http[s]?://\\b",
+          "\\bredeem\\s+(?:now|today|points)\\b",
+          "\\bverify\\s+(?:your\\s+)?(?:card|account)\\b"
+        ]
+      },
+      "required_combinations": [
+        ["bank_card_context", "threat_or_expiry", "action_lure"]
+      ],
+      "exclude_patterns": [
+        "\\bvisit\\s+(?:your\\s+)?nearest\\s+branch\\b",
+        "\\bdo\\s+not\\s+share\\s+(?:your\\s+)?(?:cvv|pin|otp)\\b"
+      ],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: Dear customer, your debit card has been suspended. Click here to verify your card and reactivate net banking immediately."
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: Your credit card statement for October is ready. Log in to the official bank app to view it."
+      ],
+      "explanation": "Scammers fabricate urgent card-blocking or expiring-points alerts to trick users into entering card numbers, CVVs, or banking credentials on phishing sites.",
+      "recommended_action": "Do not click the link. Check your card status directly in your bank's official mobile app or call the number on the back of your card.",
+      "verification_status": "illustrative_pattern"
+    },
+    {
+      "id": "KB_AADHAAR_KYC_001",
+      "category": "Aadhaar and KYC impersonation",
+      "subcategory": "Mandatory KYC / PAN-Aadhaar suspension threat",
+      "description": "Message claiming a bank account, SIM card, or wallet will be blocked unless Aadhaar/PAN/KYC is updated via an external link or phone number.",
+      "indicators": {
+        "kyc_identity_context": [
+          "\\bkyc\\b",
+          "\\baadhaar\\b|\\badhar\\b",
+          "\\bpan\\s*(?:card|number)?\\b",
+          "\\bsim\\s*(?:card)?\\b"
+        ],
+        "suspension_threat": [
+          "\\b(?:will\\s+be\\s+)?(?:blocked|suspended|deactivated|closed|disconnected)\\b",
+          "\\bwithin\\s+(?:24|48)\\s+hours\\b",
+          "\\btoday\\b|\\bimmediately\\b"
+        ],
+        "external_action": [
+          "\\bclick\\b|\\bhttp[s]?://\\b",
+          "\\bcall\\s+(?:(?:this\\s+)?(?:number|helpline)|\\d{7,})\\b",
+          "\\bupdate\\s+(?:your\\s+)?kyc\\b"
+        ]
+      },
+      "required_combinations": [
+        ["kyc_identity_context", "suspension_threat", "external_action"]
+      ],
+      "exclude_patterns": [
+        "\\bvisit\\s+(?:your\\s+)?(?:nearest|home)\\s+branch\\b"
+      ],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: Your KYC is pending and your bank account will be blocked within 24 hours. Click http://kyc-update.example to link your Aadhaar and PAN."
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: Reminder: Periodic KYC update is due. Please visit your nearest bank branch with original Aadhaar/PAN."
+      ],
+      "explanation": "Banks and telecom providers do not ask customers to complete Aadhaar/PAN KYC through random links or personal phone numbers under threat of immediate disconnection.",
+      "recommended_action": "Ignore the link and complete any genuine KYC updates only through your provider's official app or physical branch.",
+      "verification_status": "illustrative_pattern"
+    },
+    {
+      "id": "KB_COURIER_PARCEL_001",
+      "category": "Courier and parcel scams",
+      "subcategory": "Fake customs/delivery fee or address update",
+      "description": "Fake courier or postal message claiming a parcel is held at customs or cannot be delivered without paying a small fee or updating address via a link.",
+      "indicators": {
+        "delivery_context": [
+          "\\b(?:parcel|package|courier|shipment|consignment|delivery)\\b",
+          "\\bcustoms\\b|\\bindia\\s+post\\b|\\bdhl\\b|\\bfedex\\b|\\bbluedart\\b"
+        ],
+        "hold_or_fee": [
+          "\\b(?:held|seized|stopped|returned|undelivered|incomplete\\s+address)\\b",
+          "\\b(?:customs\\s+fee|clearance\\s+fee|redelivery\\s+(?:fee|charge)|handling\\s+charge|clear\\s+dues|release\\s+your\\s+package|pay\\s+(?:rs\\.?|inr|\\$)?\\s*\\d+)\\b"
+        ],
+        "link_or_call": [
+          "\\bhttp[s]?://\\b|\\bclick\\s+(?:here|the\\s+link)\\b|\\bupdate\\s+address\\b"
+        ]
+      },
+      "required_combinations": [
+        ["delivery_context", "hold_or_fee", "link_or_call"],
+        ["delivery_context", "hold_or_fee"]
+      ],
+      "exclude_patterns": [],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: Your parcel is held at customs due to incomplete address. Pay Rs 45 clearance fee at http://parcel-track.example to reschedule delivery."
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: Your package has been dispatched and will arrive tomorrow between 10 AM and 2 PM."
+      ],
+      "explanation": "Courier scammers use fake delivery failures or customs holds to steal small card payments or harvest personal and banking details.",
+      "recommended_action": "Do not pay fees through SMS links. Track your shipment directly on the official courier website using your order tracking number.",
+      "verification_status": "illustrative_pattern"
+    },
+    {
+      "id": "KB_JOB_WFH_001",
+      "category": "Job and work-from-home scams",
+      "subcategory": "Prepaid task / registration fee job scam",
+      "description": "Unsolicited part-time or work-from-home job offer promising high daily pay for simple tasks, followed by requests for registration, training, or deposit fees.",
+      "indicators": {
+        "job_context": [
+          "\\b(?:work\\s+from\\s+home|wfh|part[-\\s]?time\\s+(?:job|hiring)|online\\s+job|data\\s+entry|daily\\s+income|task\\s+job)\\b",
+          "\\b(?:like\\s+videos|liking\\s+youtube|rate\\s+(?:products|\\d+\\s+items)|review\\s+hotels|telegram\\s+task)\\b",
+          "\\b(?:hiring|recruiter|simple\\s+tasks|complete\\s+\\d+\\s+(?:simple\\s+)?tasks|earn\\s+\\d+/day)\\b"
+        ],
+        "upfront_fee": [
+          "\\b(?:registration\\s+fee|security\\s+(?:deposit|fee)|training\\s+fee|onboarding\\s+fee|processing\\s+fee|activation\\s+fee|prepaid\\s+task)\\b",
+          "\\b(?:refundable\\s+\\d+\\s+deposit|deposit\\s+needed|laptop\\s+dispatch)\\b",
+          "\\bpay\\s+(?:rs\\.?|inr|\\$)?\\s*\\d+\\s+(?:to\\s+start|to\\s+activate|for\\s+id|id\\s+activation)\\b",
+          "\\bsend\\s+[\\d.]+\\s*(?:btc|eth|usdt|crypto)\\s+to\\s+unlock\\s+(?:your\\s+)?salary\\b"
+        ]
+      },
+      "required_combinations": [
+        ["job_context", "upfront_fee"]
+      ],
+      "exclude_patterns": [
+        "\\b(?:never\\s+charge\\s+(?:any\\s+)?(?:registration\\s+fee|fee|deposit)|no\\s+(?:registration\\s+fee|fee|deposit)|do\\s+not\\s+have\\s+to\\s+pay\\s+(?:any\\s+)?(?:fee|deposit))\\b"
+      ],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: Earn Rs 3000 daily with our work from home part-time job rating products. Pay a Rs 500 registration fee to activate your account."
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: We are hiring a Software Engineer (full-time/remote). Apply via our official careers portal; we never charge any fee."
+      ],
+      "explanation": "Legitimate employers do not charge candidates registration fees, security deposits, or prepaid task deposits to start working.",
+      "recommended_action": "Do not pay any upfront fee or deposit. Block the recruiter and report the job offer.",
+      "verification_status": "illustrative_pattern"
+    },
+    {
+      "id": "KB_OTP_TAKEOVER_001",
+      "category": "OTP and account takeover scams",
+      "subcategory": "Accidental OTP / code forwarding pretext",
+      "description": "Scammer claims they accidentally sent a verification code or OTP to the victim's phone and asks them to forward or share it.",
+      "indicators": {
+        "otp_code": [
+          "\\b(?:otp|one[-\\s]?time\\s+password|verification\\s+code|login\\s+code|6[-\\s]?digit\\s+(?:[\\w-]+\\s+){0,2}code|recovery\\s+code|2fa\\s+code)\\b"
+        ],
+        "share_or_accident": [
+          "\\b(?:accidentally\\s+sent|sent\\s+by\\s+mistake|wrong\\s+number|mistyped\\s+my\\s+phone)\\b",
+          "\\b(?:send|share|forward|tell|give|enter)\\s+(?:me|us|your)?\\s*(?:[\\w-]+\\s+){0,3}(?:code|otp|it)\\b"
+        ]
+      },
+      "required_combinations": [
+        ["otp_code", "share_or_accident"]
+      ],
+      "exclude_patterns": [
+        "\\b(?:do\\s+not|never|don't)\\s+(?:share|forward|give)\\b",
+        "\\bnever\\s+ask\\s+(?:you\\s+)?to\\s+(?:share|forward|give)\\b",
+        "\\bif\\s+this\\s+was\\s+you\\b"
+      ],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: Hi, I accidentally sent my 6-digit verification code to your number. Can you please forward the OTP to me?"
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: Your OTP is 482910. Do not share this verification code with anyone, including bank staff."
+      ],
+      "explanation": "Sharing an OTP or verification code allows an attacker to hijack your WhatsApp, email, or bank account.",
+      "recommended_action": "Never forward or read out any OTP or verification code to anyone, even if they claim it was sent by mistake.",
+      "verification_status": "illustrative_pattern"
+    },
+    {
+      "id": "KB_GOV_IMPERSONATION_001",
+      "category": "Government official impersonation",
+      "subcategory": "Fake police, CBI, customs, or tax arrest/fine threat",
+      "description": "Impersonator posing as law enforcement, tax authority, or government agency threatening arrest, digital arrest, or legal action unless a fine is paid.",
+      "indicators": {
+        "gov_authority": [
+          "\\b(?:police|cyber\\s*crime|cbi|ed|enforcement\\s+directorate|income\\s+tax|irs|trai|court\\s+notice|warrant)\\b"
+        ],
+        "coercion_or_fine": [
+          "\\b(?:arrest|digital\\s+arrest|legal\\s+action|warrant\\s+issued|money\\s+laundering|case\\s+registered|illegal\\s+(?:activity|calls)|disconnected)\\b",
+          "\\b(?:pay\\s+fine|settlement\\s+amount|transfer\\s+to\\s+verify|clear\\s+your\\s+(?:name|case)|send\\s+crypto|press\\s+\\d|submit\\s+bank\\s+account\\s*&\\s*pin)\\b"
+        ]
+      },
+      "required_combinations": [
+        ["gov_authority", "coercion_or_fine"]
+      ],
+      "exclude_patterns": [],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: This is Cyber Crime Police. A money laundering case is registered against your Aadhaar. Pay the settlement amount immediately to avoid arrest."
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: Income Tax Department reminder: File your annual return on the official e-filing portal before the deadline."
+      ],
+      "explanation": "Government and law enforcement agencies do not conduct 'digital arrests' or demand immediate fines/transfers over phone calls, WhatsApp, or SMS.",
+      "recommended_action": "Do not transfer money or stay on coerced video calls. Hang up and verify independently through official government helplines.",
+      "verification_status": "illustrative_pattern"
+    },
+    {
+      "id": "KB_FAKE_SUPPORT_001",
+      "category": "Fake customer support",
+      "subcategory": "Remote-access app or fake helpline refund scam",
+      "description": "Fake customer support agent asking the victim to install a remote-access app (AnyDesk, TeamViewer) or call an unofficial helpline for a refund.",
+      "indicators": {
+        "support_context": [
+          "\\b(?:customer\\s+care|customer\\s+support|helpline|refund\\s+department|tech\\s+support|host\\s+support|support\\s+team|payout\\s+is\\s+on\\s+hold)\\b"
+        ],
+        "remote_or_risky_action": [
+          "\\b(?:anydesk|teamviewer|quicksupport|rustdesk|screen\\s+share|remote\\s+access)\\b",
+          "\\b(?:download\\s+this\\s+app|install\\s+app\\s+for\\s+refund)\\b"
+        ]
+      },
+      "required_combinations": [
+        ["support_context", "remote_or_risky_action"]
+      ],
+      "exclude_patterns": [],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: Hello from customer support. To process your pending refund, please install AnyDesk and share the 9-digit screen share code."
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: Your support ticket #1042 has been resolved. Reply if you still need assistance."
+      ],
+      "explanation": "Legitimate customer support teams never ask you to install remote-access apps like AnyDesk or TeamViewer to issue a refund.",
+      "recommended_action": "Never install remote-access software or share your screen with unverified support agents.",
+      "verification_status": "illustrative_pattern"
+    },
+    {
+      "id": "KB_LOTTERY_PRIZE_001",
+      "category": "Lottery and prize scams",
+      "subcategory": "Advance-fee lottery or lucky draw claim",
+      "description": "Message claiming the recipient won a lottery, lucky draw, or cash prize and must pay a processing/tax fee or share bank details to claim it.",
+      "indicators": {
+        "prize_lure": [
+          "\\b(?:won|winner|lucky\\s+draw|lottery|jackpot|cash\\s+prize|congratulations|raffle|anniversary\\s+raffle)\\b"
+        ],
+        "claim_fee_or_details": [
+          "\\b(?:processing\\s+(?:fee|charge)|tax\\s+fee|gst\\s+processing|claim\\s+fee|send\\s+bank\\s+details|pay\\s+to\\s+claim|claim\\s+(?:your\\s+)?prize|release\\s+cheque|pay\\s+\\$\\d+\\s+shipping)\\b"
+        ]
+      },
+      "required_combinations": [
+        ["prize_lure", "claim_fee_or_details"]
+      ],
+      "exclude_patterns": [],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: Congratulations! You won Rs 25,00,000 in the annual lucky draw. Pay a Rs 2,000 processing fee to claim your prize."
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: Congratulations on completing your 100th order! Enjoy 10% off your next purchase in the app."
+      ],
+      "explanation": "Real lotteries and giveaways never require winners to pay an upfront processing fee or tax before receiving a prize.",
+      "recommended_action": "Do not pay any claim fee or share bank details. Delete and block the sender.",
+      "verification_status": "illustrative_pattern"
+    },
+    {
+      "id": "KB_INVESTMENT_CRYPTO_001",
+      "category": "Investment and cryptocurrency scams",
+      "subcategory": "Guaranteed high-return crypto/trading scheme",
+      "description": "Promotes guaranteed or unrealistic daily/weekly returns on crypto, forex, or stock trading, often via Telegram/WhatsApp groups.",
+      "indicators": {
+        "investment_context": [
+          "\\b(?:crypto|bitcoin|btc|eth|usdt|forex|forex\\s+signals|trading\\s+group|investment\\s+plan|stock\\s+tips|(?:crypto|eth|btc|usdt)\\s+giveaway)\\b"
+        ],
+        "guaranteed_returns": [
+          "\\b(?:guaranteed\\s+(?:daily\\s+)?(?:profit|return|returns)|100%\\s+(?:guaranteed\\s+)?(?:daily\\s+)?profit|double\\s+your\\s+(?:money|bitcoin)|daily\\s+profit\\s+of\\s+\\d+%|risk[-\\s]?free\\s+returns)\\b",
+          "\\bsend\\s+[\\d.]+\\s*(?:btc|eth|usdt|crypto)\\b.*\\b(?:receive|get)\\s+[\\d.]+\\s*(?:btc|eth|usdt|crypto)\\s+back\\b"
+        ]
+      },
+      "required_combinations": [
+        ["investment_context", "guaranteed_returns"]
+      ],
+      "exclude_patterns": [
+        "\\bsubject\\s+to\\s+market\\s+risks\\b"
+      ],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: Join our VIP crypto trading group for guaranteed profit of 30% daily on USDT investments with risk-free returns."
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: Mutual fund investments are subject to market risks. Read all scheme-related documents carefully."
+      ],
+      "explanation": "No legitimate investment or cryptocurrency platform can offer guaranteed, risk-free high returns.",
+      "recommended_action": "Avoid sending funds or connecting wallets to unverified trading groups promising guaranteed returns.",
+      "verification_status": "illustrative_pattern"
+    },
+    {
+      "id": "KB_INTL_PHISHING_001",
+      "category": "International phishing",
+      "subcategory": "Account suspension / unusual sign-in credential phishing",
+      "description": "Phishing email or SMS impersonating a global service (email, cloud, payment, streaming) claiming unusual sign-in or account suspension to steal login credentials.",
+      "indicators": {
+        "account_alert": [
+          "\\b(?:unusual\\s+sign[-\\s]?in|unauthorized\\s+access|account\\s+(?:locked|suspended|compromised)|billing\\s+problem)\\b"
+        ],
+        "credential_link": [
+          "\\b(?:verify\\s+your\\s+(?:identity|account)|reset\\s+your\\s+password|confirm\\s+billing)\\b",
+          "\\bhttp[s]?://\\b"
+        ]
+      },
+      "required_combinations": [
+        ["account_alert", "credential_link"]
+      ],
+      "exclude_patterns": [],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: Unusual sign-in detected on your account. Verify your identity within 24 hours at http://login-verify.example or your account will be locked."
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: We noticed a new sign-in on your account. If this was you, no action is needed."
+      ],
+      "explanation": "Phishing messages create urgency around account lockouts or billing failures to lure you into entering your password on a lookalike website.",
+      "recommended_action": "Do not click the link in the message. Open the service directly in your browser or official app to check account notifications.",
+      "verification_status": "illustrative_pattern"
+    },
+    {
+      "id": "KB_DIRECT_CREDENTIAL_001",
+      "category": "OTP and account takeover scams",
+      "subcategory": "Direct password, passcode, or 2FA harvesting",
+      "description": "Message directly asks the recipient to reply with, send, verify, or enter their password, current password, passcode, or 2FA code without a legitimate reset flow.",
+      "indicators": {
+        "credential_request": [
+          "\\b(?:reply\\s+with|send|verify|enter|confirm)\\s+(?:your\\s+)?(?:current\\s+|login\\s+)?(?:password|passcode)\\b"
+        ],
+        "account_pretext": [
+          "\\b(?:suspended|locked|expires\\s+today|unlock|appeal|copyright\\s+violation|2fa\\s+code|unusual\\s+login|secure\\s+account|billing\\s+failed)\\b"
+        ]
+      },
+      "required_combinations": [
+        ["credential_request", "account_pretext"]
+      ],
+      "exclude_patterns": [
+        "\\b(?:do\\s+not|never|don't)\\s+(?:share|reply|send)\\b",
+        "\\breset\\s+your\\s+password\\b"
+      ],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: IT Helpdesk: Your corporate password expires today. Reply with your current password."
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: Never reply to any email or message asking for your password."
+      ],
+      "explanation": "Legitimate organizations, IT helpdesks, and support teams never ask you to reply with or send your password or passcode.",
+      "recommended_action": "Do not reply with your password or passcode. Change your password directly through the official app or website if concerned.",
+      "verification_status": "illustrative_pattern"
+    },
+    {
+      "id": "KB_SOCIAL_ENG_GIFTCARD_001",
+      "category": "Social engineering and gift-card scams",
+      "subcategory": "BEC executive gift-card, emergency, and romance crypto pretexts",
+      "description": "Scammer uses a pretext—such as a CEO in a meeting, a family emergency, a blocked card, or a deployed soldier—to request gift cards or cryptocurrency.",
+      "indicators": {
+        "social_pretext": [
+          "\\b(?:ceo|director|board\\s+meeting|client\\s+meeting|keep\\s+this\\s+confidential)\\b",
+          "\\b(?:family\\s+emergency|medical\\s+emergency|pay\\s+you\\s+back\\s+(?:tomorrow|friday)|card\\s+is\\s+blocked|wallet\\s+is\\s+(?:frozen|locked))\\b",
+          "\\b(?:deployed\\s+overseas|stationed\\s+in|flight\\s+ticket(?:\\s+home)?|soldier)\\b"
+        ],
+        "giftcard_or_crypto_demand": [
+          "\\b(?:(?:buy|grab)\\s+(?:an?\\s+|\\d+\\s+)?(?:apple|steam|google\\s+play)?\\s*gift\\s*cards?|gift\\s+card\\s+urgently|(?:send|email)\\s+the\\s+codes?)\\b",
+          "\\b(?:send\\s+(?:\\$\\d+\\s+in\\s+)?(?:crypto|usdt|btc|eth))\\b"
+        ]
+      },
+      "required_combinations": [
+        ["social_pretext", "giftcard_or_crypto_demand"]
+      ],
+      "exclude_patterns": [],
+      "severity": "high",
+      "example_suspicious_messages": [
+        "Illustrative: Hi, I'm the CEO in a board meeting. Keep this confidential and buy 5 Apple gift cards urgently."
+      ],
+      "legitimate_lookalike_examples": [
+        "Illustrative: Happy birthday! Here is a digital gift card you can redeem in the store."
+      ],
+      "explanation": "Scammers impersonate executives, friends in emergencies, or romantic contacts to pressure victims into buying untraceable gift cards or sending crypto.",
+      "recommended_action": "Do not buy gift cards or send crypto. Verify any urgent request by calling the person on a known, trusted phone number.",
+      "verification_status": "illustrative_pattern"
+    }
+  ]
+}

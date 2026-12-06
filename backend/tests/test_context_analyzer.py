@@ -18,7 +18,7 @@ class TestContextAnalyzer(unittest.TestCase):
         findings = self.analyzer.analyze(
             "Account Recovery Team: Share your 6-digit recovery code to prevent account termination."
         )
-        self.assertEqual([f.code for f in findings], ["SUPPORT_RECOVERY_CONTEXT_INCONSISTENCY"])
+        self.assertIn("SUPPORT_RECOVERY_CONTEXT_INCONSISTENCY", {f.code for f in findings})
 
     def test_detects_advance_fee_investment_scam(self) -> None:
         findings = self.analyzer.analyze(
@@ -33,6 +33,38 @@ class TestContextAnalyzer(unittest.TestCase):
             "Reminder: The annual tax filing deadline is April 15.",
         ):
             self.assertEqual(self.analyzer.analyze(msg), [])
+
+    def test_job_advance_fee_detection_and_benign_job_ad(self) -> None:
+        scam1 = self.analyzer.analyze(
+            "Part-time job offer: Earn Rs 3,000/day. Deposit Rs 500 registration fee first."
+        )
+        self.assertIn("JOB_ADVANCE_FEE_SCAM", {f.code for f in scam1})
+
+        scam2 = self.analyzer.analyze(
+            "HR Recruiter: You are shortlisted! Pay a refundable $50 onboarding processing fee."
+        )
+        self.assertIn("JOB_ADVANCE_FEE_SCAM", {f.code for f in scam2})
+
+        benign_job = self.analyzer.analyze(
+            "We are hiring a backend engineer for our remote team. Apply on our careers page."
+        )
+        self.assertEqual(benign_job, [])
+
+    def test_otp_forwarding_detection_and_benign_warning(self) -> None:
+        scam1 = self.analyzer.analyze(
+            "WhatsApp Verification: Hi, I accidentally sent my 6-digit recovery code to your number, please forward it."
+        )
+        self.assertIn("OTP_TAKEOVER_REQUEST", {f.code for f in scam1})
+
+        scam2 = self.analyzer.analyze(
+            "Hey, I'm locked out of my account, can you send me the recovery code you just got?"
+        )
+        self.assertIn("OTP_TAKEOVER_REQUEST", {f.code for f in scam2})
+
+        benign_warning = self.analyzer.analyze(
+            "Security Alert: Never share your 6-digit OTP or verification code with anyone."
+        )
+        self.assertEqual(benign_warning, [])
 
 
 if __name__ == "__main__":

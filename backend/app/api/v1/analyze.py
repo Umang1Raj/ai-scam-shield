@@ -25,7 +25,7 @@ from app.core.scam_engine.schemas import (
 )
 from app.core.scam_engine.url_analyzer import URLHeuristicAnalyzer
 from app.core.security.audit_logger import SecurityAuditLogger
-from app.core.security.auth import get_current_user
+from app.core.security.auth import get_optional_current_user
 from app.core.security.rate_limit import SlidingWindowRateLimiter
 from app.core.security.secret_redactor import SecretRedactor
 from app.core.security.taint_tracker import TaintTracker, ToolPolicy
@@ -48,8 +48,11 @@ _integrity_verifier.pin(_ANALYSIS_SCHEMA_NAME, _ANALYSIS_SCHEMA_DESC, _ANALYSIS_
 
 
 def get_provider_router() -> ProviderRouter:
-    """Build ProviderRouter from configured environment settings."""
+    """Build ProviderRouter from configured environment settings (disabled in production)."""
     settings = get_settings()
+    if settings.ENVIRONMENT.lower() == "production" or not settings.ENABLE_AI_PROVIDERS:
+        return ProviderRouter(primary=None, secondary=None)
+
     primary: AIProvider | None = None
     secondary: AIProvider | None = None
 
@@ -71,14 +74,15 @@ def get_provider_router() -> ProviderRouter:
 async def analyze_content(
     request: AnalyzeRequest,
     http_request: Request = None,  # type: ignore[assignment]
-    current_user: User = Depends(get_current_user),
+    current_user: User | None = Depends(get_optional_current_user),
     db: AsyncSession = Depends(get_db),
     ai_router: ProviderRouter = Depends(get_provider_router),
 ) -> ScamAnalysisResult:
     """Redact credentials, enforce security boundaries, run heuristics & AI, and audit."""
     user_id = getattr(current_user, "id", None)
     if http_request is not None:
-        _analyze_limiter.check(f"analyze:{user_id or 'anon'}")
+        rate_key = f"analyze:user:{user_id}" if user_id is not None else client_ip_key(http_request, "analyze")
+        _analyze_limiter.check(rate_key)
     audit_logger = SecurityAuditLogger()
 
     # 1. Integrity check on AI output schema boundary
@@ -130,63 +134,72 @@ async def analyze_content(
 
     heuristic_notes = [f"[{f.severity.upper()}] {f.code}: {f.description}" for f in findings]
 
-    # 5. Multi-Provider AI analysis with fallback
-    try:
-        ai_output, provider_used = await ai_router.analyze(
-            content=redacted_text,
-            input_type=request.input_type,
-            heuristic_notes=heuristic_notes,
-            preferred_provider=request.preferred_provider,
-        )
-    except AuthError as exc:
-        logger.warning("AuthError during analysis: %s", exc)
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail="AI provider authentication failed.",
-        ) from exc
-    except InvalidRequestError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="AI provider rejected the analysis request.",
-        ) from exc
-    except AIProviderError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="AI analysis service is temporarily unavailable.",
-        ) from exc
-
-    # 6. Unified Risk Assessment
+    # 5. Multi-Provider AI analysis (or API-independent deterministic mode)
+    redaction_summary = RedactionSummary(
+        redaction_count=redaction.redaction_count,
+        detected_types=redaction.findings,
+    )
     risk_engine = RiskAssessmentEngine()
-    result = risk_engine.assess(
-        ai_output=ai_output,
-        findings=findings,
-        redaction=RedactionSummary(
-            redaction_count=redaction.redaction_count,
-            detected_types=redaction.findings,
-        ),
-        provider_used=provider_used,
-    )
 
-    # 7. Persist scan record & sanitized audit event
-    record = ScanRecord(
-        user_id=user_id,
-        input_type=request.input_type,
-        verdict=result.verdict,
-        risk_score=result.risk_score,
-        provider_used=result.provider_used,
-        summary=result.summary,
-        evidence={"items": result.evidence},
-    )
-    db.add(record)
+    if ai_router.primary is None and ai_router.secondary is None:
+        result = risk_engine.assess_deterministic(
+            findings=findings,
+            redaction=redaction_summary,
+        )
+    else:
+        try:
+            ai_output, provider_used = await ai_router.analyze(
+                content=redacted_text,
+                input_type=request.input_type,
+                heuristic_notes=heuristic_notes,
+                preferred_provider=request.preferred_provider,
+            )
+        except AuthError as exc:
+            logger.warning("AuthError during analysis: %s", exc)
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="AI provider authentication failed.",
+            ) from exc
+        except InvalidRequestError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="AI provider rejected the analysis request.",
+            ) from exc
+        except AIProviderError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="AI analysis service is temporarily unavailable.",
+            ) from exc
 
-    await audit_logger.persist_event(
-        db,
-        "ANALYSIS_COMPLETED",
-        "low" if result.verdict == "safe" else "high",
-        "ALLOWED",
-        f"input_type={request.input_type} verdict={result.verdict} score={result.risk_score} provider={result.provider_used}",
-        user_id=user_id,
-    )
-    await db.commit()
+        # 6. Unified Risk Assessment
+        result = risk_engine.assess(
+            ai_output=ai_output,
+            findings=findings,
+            redaction=redaction_summary,
+            provider_used=provider_used,
+        )
+
+    # 7. Persist scan record & sanitized audit event for authenticated users only
+    if user_id is not None:
+        record = ScanRecord(
+            user_id=user_id,
+            input_type=request.input_type,
+            verdict=result.verdict,
+            risk_score=result.risk_score,
+            provider_used=result.provider_used,
+            summary=result.summary,
+            evidence={"items": result.evidence},
+        )
+        db.add(record)
+
+        await audit_logger.persist_event(
+            db,
+            "ANALYSIS_COMPLETED",
+            "low" if result.verdict == "safe" else "high",
+            "ALLOWED",
+            f"input_type={request.input_type} verdict={result.verdict} score={result.risk_score} provider={result.provider_used}",
+            user_id=user_id,
+        )
+        await db.commit()
 
     return result

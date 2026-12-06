@@ -1,14 +1,34 @@
-import { Link2, Mail, MessageSquare, Search, Smartphone } from "lucide-react";
-import type { InputType, ProviderPreference } from "../types/scam";
+import { useState } from "react";
+import {
+  ExternalLink,
+  Eye,
+  EyeOff,
+  KeyRound,
+  Link2,
+  Mail,
+  MessageSquare,
+  Search,
+  Smartphone,
+  Sparkles,
+  Trash2,
+} from "lucide-react";
+import type { InputType } from "../types/scam";
+
+export type AnalysisMode = "standard" | "deep";
 
 interface AnalyzerPanelProps {
   inputType: InputType;
   content: string;
-  preferredProvider: ProviderPreference | "auto";
+  analysisMode: AnalysisMode;
+  byokVerified: boolean;
+  byokVerifying: boolean;
+  byokError: string | null;
   loading: boolean;
   onInputTypeChange: (type: InputType) => void;
   onContentChange: (value: string) => void;
-  onProviderChange: (provider: ProviderPreference | "auto") => void;
+  onAnalysisModeChange: (mode: AnalysisMode) => void;
+  onVerifyByokKey: (key: string) => Promise<void>;
+  onRemoveByokKey: () => void;
   onSubmit: (e: React.FormEvent) => void;
 }
 
@@ -42,33 +62,131 @@ const INPUT_MODES: { id: InputType; label: string; icon: typeof MessageSquare; p
 export function AnalyzerPanel({
   inputType,
   content,
-  preferredProvider,
+  analysisMode,
+  byokVerified,
+  byokVerifying,
+  byokError,
   loading,
   onInputTypeChange,
   onContentChange,
-  onProviderChange,
+  onAnalysisModeChange,
+  onVerifyByokKey,
+  onRemoveByokKey,
   onSubmit,
 }: AnalyzerPanelProps) {
+  const [keyInput, setKeyInput] = useState("");
+  const [showKey, setShowKey] = useState(false);
+
   const activeMode = INPUT_MODES.find((m) => m.id === inputType) ?? INPUT_MODES[0];
+
+  const handleVerifyClick = async () => {
+    await onVerifyByokKey(keyInput);
+  };
+
+  const handleRemoveClick = () => {
+    setKeyInput("");
+    onRemoveByokKey();
+  };
 
   return (
     <section className="panel">
       <div className="panel-header">
         <h2>Analyze Suspicious Content</h2>
-        <div className="provider-select">
-          <label htmlFor="provider-select">AI Provider</label>
-          <select
-            id="provider-select"
-            value={preferredProvider}
-            onChange={(e) => onProviderChange(e.target.value as ProviderPreference | "auto")}
+        <div className="mode-toggle" role="group" aria-label="Analysis Mode">
+          <button
+            type="button"
+            className={`mode-tab ${analysisMode === "standard" ? "active" : ""}`}
+            onClick={() => onAnalysisModeChange("standard")}
             disabled={loading}
           >
-            <option value="auto">Auto (Gemini → Meta)</option>
-            <option value="gemini">Gemini</option>
-            <option value="meta">Meta Llama</option>
-          </select>
+            <span>Standard Analysis</span>
+          </button>
+          <button
+            type="button"
+            className={`mode-tab ${analysisMode === "deep" ? "active" : ""}`}
+            onClick={() => onAnalysisModeChange("deep")}
+            disabled={loading}
+          >
+            <Sparkles size={14} />
+            <span>Deep AI Analysis</span>
+          </button>
         </div>
       </div>
+
+      {analysisMode === "deep" && (
+        <div className="byok-panel">
+          <div className="byok-header">
+            <span className="byok-title">
+              <KeyRound size={15} />
+              <span>Gemini BYOK Setup</span>
+            </span>
+            <span className={`verdict-badge ${byokVerified ? "safe" : "suspicious"}`}>
+              {byokVerified ? "Key Verified (In-Memory)" : "Key Required"}
+            </span>
+          </div>
+
+          <p className="byok-note">
+            Your Gemini API key stays in browser memory only (never stored or sent to our backend).
+            Deep Analysis sends scan content directly from your browser to Google.{" "}
+            <a
+              href="https://aistudio.google.com/app/apikey"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="byok-link"
+            >
+              Get Gemini API Key <ExternalLink size={12} />
+            </a>
+          </p>
+
+          <div className="byok-controls">
+            <div className="byok-input-wrap">
+              <input
+                type={showKey ? "text" : "password"}
+                value={keyInput}
+                onChange={(e) => setKeyInput(e.target.value)}
+                placeholder="Paste your Google Gemini API key (AIza...)"
+                disabled={byokVerifying || loading}
+                aria-label="Gemini API Key"
+              />
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setShowKey((s) => !s)}
+                aria-label={showKey ? "Hide API key" : "Show API key"}
+              >
+                {showKey ? <EyeOff size={14} /> : <Eye size={14} />}
+              </button>
+            </div>
+
+            <button
+              type="button"
+              className="primary-btn"
+              onClick={handleVerifyClick}
+              disabled={byokVerifying || !keyInput.trim()}
+            >
+              {byokVerifying ? "Verifying..." : "Verify & Enable"}
+            </button>
+
+            {byokVerified && (
+              <button
+                type="button"
+                className="page-btn"
+                onClick={handleRemoveClick}
+                disabled={byokVerifying || loading}
+              >
+                <Trash2 size={14} />
+                <span>Remove API Key</span>
+              </button>
+            )}
+          </div>
+
+          {byokError && (
+            <div className="error-banner" role="alert" style={{ marginTop: "0.65rem" }}>
+              {byokError}
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="mode-tabs" role="tablist">
         {INPUT_MODES.map((mode) => {
@@ -105,7 +223,11 @@ export function AnalyzerPanel({
           <span className="privacy-note">
             Credentials are automatically redacted before AI analysis. URLs are never fetched.
           </span>
-          <button type="submit" className="primary-btn" disabled={loading || !content.trim()}>
+          <button
+            type="submit"
+            className="primary-btn"
+            disabled={loading || !content.trim() || (analysisMode === "deep" && !byokVerified)}
+          >
             <Search size={16} />
             <span>{loading ? "Analyzing..." : "Analyze Threat"}</span>
           </button>

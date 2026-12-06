@@ -199,17 +199,65 @@ class TestAnalyzeEndpoint(unittest.IsolatedAsyncioTestCase):
         from app.api.v1.analyze import get_provider_router
         from app.config import Settings
 
-        s_off = Settings(GEMINI_API_KEY="g-key", META_API_KEY="m-key", ENABLE_META_FALLBACK=False)
+        s_off = Settings(
+            ENABLE_AI_PROVIDERS=True,
+            GEMINI_API_KEY="g-key",
+            META_API_KEY="m-key",
+            ENABLE_META_FALLBACK=False,
+        )
         with patch("app.api.v1.analyze.get_settings", return_value=s_off):
             r_off = get_provider_router()
             self.assertIsNotNone(r_off.primary)
             self.assertIsNone(r_off.secondary)
 
-        s_on = Settings(GEMINI_API_KEY="g-key", META_API_KEY="m-key", ENABLE_META_FALLBACK=True)
+        s_on = Settings(
+            ENABLE_AI_PROVIDERS=True,
+            GEMINI_API_KEY="g-key",
+            META_API_KEY="m-key",
+            ENABLE_META_FALLBACK=True,
+        )
         with patch("app.api.v1.analyze.get_settings", return_value=s_on):
             r_on = get_provider_router()
             self.assertIsNotNone(r_on.primary)
             self.assertIsNotNone(r_on.secondary)
+
+        s_prod = Settings(
+            ENVIRONMENT="production",
+            ENABLE_AI_PROVIDERS=True,
+            GEMINI_API_KEY="g-key",
+            JWT_SECRET_KEY="x" * 40,
+            COOKIE_SECURE=True,
+        )
+        with patch("app.api.v1.analyze.get_settings", return_value=s_prod):
+            r_prod = get_provider_router()
+            self.assertIsNone(r_prod.primary)
+            self.assertIsNone(r_prod.secondary)
+
+    async def test_deterministic_only_when_no_ai_provider_configured(self) -> None:
+        router = ProviderRouter(primary=None, secondary=None)
+        mock_db = MagicMock()
+        mock_db.add = MagicMock()
+        mock_db.flush = AsyncMock()
+        mock_db.commit = AsyncMock()
+        res_exec = MagicMock()
+        res_exec.scalar_one_or_none.return_value = None
+        mock_db.execute = AsyncMock(return_value=res_exec)
+
+        req = AnalyzeRequest(
+            content="URGENT: PayPal suspended! Send OTP to http://127.0.0.1/login",
+            input_type="sms",
+        )
+        result = await analyze_content(
+            request=req,
+            current_user=User(id=1, email="u@example.com"),
+            db=mock_db,
+            ai_router=router,
+        )
+        self.assertEqual(result.provider_used, "deterministic-only")
+        self.assertEqual(result.verdict, "scam")
+        self.assertGreaterEqual(result.risk_score, 75)
+        self.assertTrue(len(result.evidence) >= 1)
+        self.assertTrue(len(result.recommended_actions) >= 1)
 
 
 if __name__ == "__main__":

@@ -25,6 +25,19 @@ _SUPPORT_CONTEXT_RE = re.compile(r"\b(account recovery|support|helpdesk)\b")
 _SUPPORT_SECRET_RE = re.compile(r"\b(recovery code|6-digit|remote access|anydesk|teamviewer)\b")
 _THREAT_RE = re.compile(r"\b(termination|terminated|suspended|locked|arrest|warrant)\b")
 
+_JOB_CONTEXT_RE = re.compile(
+    r"\b(job|hiring|recruitment|recruiter|part-time|work from home|remote data entry|onboarding|shortlisted)\b"
+)
+_JOB_FEE_RE = re.compile(
+    r"\b(registration fee|onboarding fee|processing fee|training fee|security deposit|deposit\s+(?:rs|inr|\$)?\s*[0-9,]+)\b"
+)
+
+_OTP_FORWARD_ACTION_RE = re.compile(r"\b(forward|send me|share|reply with)\b")
+_OTP_CODE_RE = re.compile(r"\b(otp|6-digit|six-digit|recovery code|login code|verification code|2fa code)\b")
+_NEGATION_GUARD_RE = re.compile(
+    r"\b(never share|do not share|don't share|never forward|do not forward|don't forward)\b"
+)
+
 
 class ContextAnalyzer:
     """Detects context inconsistencies and subtle multi-signal fraud patterns."""
@@ -65,6 +78,47 @@ class ContextAnalyzer:
                     severity="high",
                     description=(
                         "Support claim requests a recovery code or remote access under threat of account loss."
+                    ),
+                )
+            )
+
+        if (
+            _JOB_CONTEXT_RE.search(norm)
+            and _JOB_FEE_RE.search(norm)
+            and not re.search(
+                r"\b(?:never\s+charge\s+(?:any\s+)?(?:registration\s+fee|fee|deposit)|"
+                r"no\s+(?:registration\s+fee|fee|deposit)|"
+                r"do\s+not\s+have\s+to\s+pay\s+(?:any\s+)?(?:fee|deposit))\b",
+                norm,
+                re.IGNORECASE,
+            )
+        ):
+            findings.append(
+                HeuristicFinding(
+                    code="JOB_ADVANCE_FEE_SCAM",
+                    severity="high",
+                    description=(
+                        "Job or recruitment message requests an upfront registration, onboarding, or processing fee."
+                    ),
+                )
+            )
+
+        if (
+            _OTP_FORWARD_ACTION_RE.search(norm)
+            and _OTP_CODE_RE.search(norm)
+            and not _NEGATION_GUARD_RE.search(norm)
+            and not re.search(
+                r"\bnever\s+ask\s+(?:you\s+)?to\s+(?:share|forward|give)\b",
+                norm,
+                re.IGNORECASE,
+            )
+        ):
+            findings.append(
+                HeuristicFinding(
+                    code="OTP_TAKEOVER_REQUEST",
+                    severity="high",
+                    description=(
+                        "Message asks you to forward or share a verification/OTP code, which can enable account takeover."
                     ),
                 )
             )

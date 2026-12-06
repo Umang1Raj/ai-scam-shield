@@ -50,7 +50,7 @@ def _set_auth_cookie(response: Response, token: str) -> None:
         key="access_token",
         value=token,
         httponly=True,
-        samesite="lax",
+        samesite=settings.COOKIE_SAMESITE,
         secure=settings.COOKIE_SECURE,
         max_age=settings.JWT_EXPIRE_MINUTES * 60,
         path="/",
@@ -117,7 +117,14 @@ async def logout(
 ) -> dict:
     payload = decode_access_token(token)
     revoke_token(str(payload.get("jti", "")))
-    response.delete_cookie(key="access_token", path="/")
+    settings = get_settings()
+    response.delete_cookie(
+        key="access_token",
+        path="/",
+        httponly=True,
+        samesite=settings.COOKIE_SAMESITE,
+        secure=settings.COOKIE_SECURE,
+    )
     return {"status": "logged_out"}
 
 
