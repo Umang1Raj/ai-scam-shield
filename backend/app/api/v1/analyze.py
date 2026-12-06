@@ -26,7 +26,7 @@ from app.core.scam_engine.schemas import (
 from app.core.scam_engine.url_analyzer import URLHeuristicAnalyzer
 from app.core.security.audit_logger import SecurityAuditLogger
 from app.core.security.auth import get_optional_current_user
-from app.core.security.rate_limit import SlidingWindowRateLimiter
+from app.core.security.rate_limit import SlidingWindowRateLimiter, client_ip_key
 from app.core.security.secret_redactor import SecretRedactor
 from app.core.security.taint_tracker import TaintTracker, ToolPolicy
 from app.core.security.tool_integrity import ToolIntegrityVerifier
