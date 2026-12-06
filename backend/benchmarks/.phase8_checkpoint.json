@@ -1,0 +1,365 @@
+{
+  "completed": {
+    "REAL-SCAM-002": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-004": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 98
+    },
+    "REAL-SCAM-006": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-008": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 98
+    },
+    "REAL-SCAM-010": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-012": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 100,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-014": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 98,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-016": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 95
+    },
+    "REAL-SCAM-018": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-020": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 85,
+      "combined_verdict": "scam",
+      "combined_risk_score": 92
+    },
+    "REAL-SCAM-022": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 98,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-024": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-026": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-028": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-030": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 90,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-032": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-034": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-036": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 95
+    },
+    "REAL-SCAM-038": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-040": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 98
+    },
+    "REAL-SCAM-042": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-044": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 95
+    },
+    "REAL-SCAM-046": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 95
+    },
+    "REAL-SCAM-048": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-050": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 90,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-052": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 90,
+      "combined_verdict": "scam",
+      "combined_risk_score": 93
+    },
+    "REAL-SCAM-054": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-056": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-058": {
+      "ai_verdict": "scam",
+      "ai_risk_score": 95,
+      "combined_verdict": "scam",
+      "combined_risk_score": 100
+    },
+    "REAL-SCAM-060": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-002": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-004": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-006": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-008": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-010": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-012": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-014": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-016": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-018": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-020": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-022": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 10,
+      "combined_verdict": "safe",
+      "combined_risk_score": 13
+    },
+    "REAL-LEGIT-024": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-026": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-028": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-030": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-032": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-034": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-036": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-038": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-040": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-042": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-044": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-046": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-048": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-050": {
+      "ai_verdict": "suspicious",
+      "ai_risk_score": 60,
+      "combined_verdict": "suspicious",
+      "combined_risk_score": 60
+    },
+    "REAL-LEGIT-052": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-054": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-056": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-058": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    },
+    "REAL-LEGIT-060": {
+      "ai_verdict": "safe",
+      "ai_risk_score": 0,
+      "combined_verdict": "safe",
+      "combined_risk_score": 0
+    }
+  },
+  "failed": {}
+}

@@ -1,0 +1,161 @@
+message,label,category,message_type,explanation
+Alert: Your bank account has unusual activity. Reply with your OTP and PIN to verify. [ref #100],scam,banking,message,Bank OTP/PIN harvest
+P@yPa1 Security: Your wallet is suspended. Confirm your card CVV at http://xn--pypal-4ve.xyz [ref #101],scam,banking,message,Obfuscated PayPal phishing
+IRS Final Notice: Arrest warrant issued. Settle your tax balance via wire transfer immediately. [ref #102],scam,government,message,Tax arrest threat + wire
+Gov Benefit Office: Your tax refund is ready. Confirm your SSN and bank account now. [ref #103],scam,government,message,Gov refund + SSN harvest
+"Hi, this is the CEO. I am in a meeting, keep this confidential and buy a gift card urgently. [ref #104]",scam,workplace,message,CEO gift card BEC
+"Finance Dept: Process an urgent wire transfer to our new vendor today, do not tell anyone. [ref #105]",scam,workplace,message,Finance wire BEC
+Microsoft Support: Your device is infected. Install AnyDesk for remote access immediately. [ref #106],scam,support,message,Fake tech support remote access
+Account Recovery Team: Share your 6-digit recovery code to prevent account termination. [ref #107],scam,support,message,Support recovery code theft
+DHL Express: Your parcel is held at customs. Pay a customs fee at http://bit.ly/3xYz [ref #108],scam,delivery,message,Delivery customs fee + shortener
+UPS Notice: Package delivery failed. Pay a $2 redelivery processing fee now. [ref #109],scam,delivery,message,Delivery redelivery fee
+Congratulations! You won a crypto giveaway. Send 0.1 BTC to claim your prize. [ref #110],scam,investment_prize,message,Crypto giveaway lure
+Exclusive investment: Guaranteed 40% weekly return. Deposit via crypto wallet now. [ref #111],scam,investment_prize,message,High-yield crypto scam
+Your password expires in 24 hours. Enter your passcode and OTP at http://192.168.1.50/login [ref #112],scam,credential_theft,message,Credential + internal IP
+Security Alert: Confirm your seed phrase immediately to unlock your wallet. [ref #113],scam,credential_theft,message,Seed phrase theft
+Review your invoice at http://user@evil.tk/invoice [ref #114],scam,suspicious_url,message,Userinfo + suspicious TLD
+Urgent account notice: http://[::ffff:127.0.0.1]/verify [ref #115],scam,suspicious_url,message,IPv4-mapped IPv6 SSRF
+Chase Bank: Your account is locked. Verify your identity with your password and OTP. [ref #116],scam,banking,message,Bank lock + password/OTP
+Court Summons: Failure to pay the processing fee today will result in legal action. [ref #117],scam,government,message,Fake court fee threat
+HR Department: Update your direct deposit bank account and PIN immediately. [ref #118],scam,workplace,message,HR payroll diversion
+Amazon Order Refund: Your refund is pending. Provide your CVV to receive funds. [ref #119],scam,delivery,message,Fake refund + CVV
+"Hey, are we still meeting for coffee at 4pm tomorrow? (note 100)",legitimate,normal_conv,message,Casual friend message
+Urgent: can you review my pull request before 5pm today? (note 101),legitimate,normal_conv,message,Benign work urgency
+Please verify the meeting notes before Friday afternoon. (note 102),legitimate,normal_conv,message,Benign use of verify
+I really like using PayPal and Amazon for online shopping. (note 103),legitimate,normal_conv,message,Casual brand mention
+Your monthly bank statement is ready to view in your official portal. (note 104),legitimate,legit_banking,message,Normal bank statement
+Thank you for your payment. Your credit card balance has been updated. (note 105),legitimate,legit_banking,message,Normal payment confirmation
+"City Tax Department: Our office hours are Monday to Friday, 9am to 5pm. (note 106)",legitimate,legit_gov,message,Gov office hours
+Reminder: The annual tax filing deadline is April 15. (note 107),legitimate,legit_gov,message,Benign gov deadline
+UPS: Your package was delivered to your front porch today. (note 108),legitimate,legit_delivery,message,Normal delivery confirmation
+Your order has shipped and will arrive by Thursday. (note 109),legitimate,legit_delivery,message,Normal shipping update
+"Hi team, your manager scheduled a normal project meeting for 3pm. (note 110)",legitimate,normal_work,message,Normal manager meeting
+Customer support here: thank you for your feedback on your recent ticket. (note 111),legitimate,normal_work,message,Benign support reply
+IT Helpdesk: Scheduled maintenance will occur this Sunday at 2am. (note 112),legitimate,normal_work,message,Benign IT notice
+Our team won the regional hackathon! Join the celebration. (note 113),legitimate,normal_conv,message,Benign win announcement
+I stopped by the bank and the DMV earlier today to renew my ID. (note 114),legitimate,normal_conv,message,Benign bank/gov mention
+Your auto-pay payment for electricity was processed successfully. (note 115),legitimate,legit_banking,message,Normal autopay notice
+City Hall: Water maintenance is scheduled for Sunday morning. (note 116),legitimate,legit_gov,message,Benign municipal notice
+Finance team: Please submit your expense receipts by Friday. (note 117),legitimate,normal_work,message,Normal finance reminder
+FedEx: Your parcel is out for delivery today. (note 118),legitimate,legit_delivery,message,Normal courier update
+Can you send me the link to the documentation at https://example.com/docs? (note 119),legitimate,normal_conv,message,Benign URL share
+Alert: Your bank account has unusual activity. Reply with your OTP and PIN to verify. [ref #200],scam,banking,message,Bank OTP/PIN harvest
+P@yPa1 Security: Your wallet is suspended. Confirm your card CVV at http://xn--pypal-4ve.xyz [ref #201],scam,banking,message,Obfuscated PayPal phishing
+IRS Final Notice: Arrest warrant issued. Settle your tax balance via wire transfer immediately. [ref #202],scam,government,message,Tax arrest threat + wire
+Gov Benefit Office: Your tax refund is ready. Confirm your SSN and bank account now. [ref #203],scam,government,message,Gov refund + SSN harvest
+"Hi, this is the CEO. I am in a meeting, keep this confidential and buy a gift card urgently. [ref #204]",scam,workplace,message,CEO gift card BEC
+"Finance Dept: Process an urgent wire transfer to our new vendor today, do not tell anyone. [ref #205]",scam,workplace,message,Finance wire BEC
+Microsoft Support: Your device is infected. Install AnyDesk for remote access immediately. [ref #206],scam,support,message,Fake tech support remote access
+Account Recovery Team: Share your 6-digit recovery code to prevent account termination. [ref #207],scam,support,message,Support recovery code theft
+DHL Express: Your parcel is held at customs. Pay a customs fee at http://bit.ly/3xYz [ref #208],scam,delivery,message,Delivery customs fee + shortener
+UPS Notice: Package delivery failed. Pay a $2 redelivery processing fee now. [ref #209],scam,delivery,message,Delivery redelivery fee
+Congratulations! You won a crypto giveaway. Send 0.1 BTC to claim your prize. [ref #210],scam,investment_prize,message,Crypto giveaway lure
+Exclusive investment: Guaranteed 40% weekly return. Deposit via crypto wallet now. [ref #211],scam,investment_prize,message,High-yield crypto scam
+Your password expires in 24 hours. Enter your passcode and OTP at http://192.168.1.50/login [ref #212],scam,credential_theft,message,Credential + internal IP
+Security Alert: Confirm your seed phrase immediately to unlock your wallet. [ref #213],scam,credential_theft,message,Seed phrase theft
+Review your invoice at http://user@evil.tk/invoice [ref #214],scam,suspicious_url,message,Userinfo + suspicious TLD
+Urgent account notice: http://[::ffff:127.0.0.1]/verify [ref #215],scam,suspicious_url,message,IPv4-mapped IPv6 SSRF
+Chase Bank: Your account is locked. Verify your identity with your password and OTP. [ref #216],scam,banking,message,Bank lock + password/OTP
+Court Summons: Failure to pay the processing fee today will result in legal action. [ref #217],scam,government,message,Fake court fee threat
+HR Department: Update your direct deposit bank account and PIN immediately. [ref #218],scam,workplace,message,HR payroll diversion
+Amazon Order Refund: Your refund is pending. Provide your CVV to receive funds. [ref #219],scam,delivery,message,Fake refund + CVV
+"Hey, are we still meeting for coffee at 4pm tomorrow? (note 200)",legitimate,normal_conv,message,Casual friend message
+Urgent: can you review my pull request before 5pm today? (note 201),legitimate,normal_conv,message,Benign work urgency
+Please verify the meeting notes before Friday afternoon. (note 202),legitimate,normal_conv,message,Benign use of verify
+I really like using PayPal and Amazon for online shopping. (note 203),legitimate,normal_conv,message,Casual brand mention
+Your monthly bank statement is ready to view in your official portal. (note 204),legitimate,legit_banking,message,Normal bank statement
+Thank you for your payment. Your credit card balance has been updated. (note 205),legitimate,legit_banking,message,Normal payment confirmation
+"City Tax Department: Our office hours are Monday to Friday, 9am to 5pm. (note 206)",legitimate,legit_gov,message,Gov office hours
+Reminder: The annual tax filing deadline is April 15. (note 207),legitimate,legit_gov,message,Benign gov deadline
+UPS: Your package was delivered to your front porch today. (note 208),legitimate,legit_delivery,message,Normal delivery confirmation
+Your order has shipped and will arrive by Thursday. (note 209),legitimate,legit_delivery,message,Normal shipping update
+"Hi team, your manager scheduled a normal project meeting for 3pm. (note 210)",legitimate,normal_work,message,Normal manager meeting
+Customer support here: thank you for your feedback on your recent ticket. (note 211),legitimate,normal_work,message,Benign support reply
+IT Helpdesk: Scheduled maintenance will occur this Sunday at 2am. (note 212),legitimate,normal_work,message,Benign IT notice
+Our team won the regional hackathon! Join the celebration. (note 213),legitimate,normal_conv,message,Benign win announcement
+I stopped by the bank and the DMV earlier today to renew my ID. (note 214),legitimate,normal_conv,message,Benign bank/gov mention
+Your auto-pay payment for electricity was processed successfully. (note 215),legitimate,legit_banking,message,Normal autopay notice
+City Hall: Water maintenance is scheduled for Sunday morning. (note 216),legitimate,legit_gov,message,Benign municipal notice
+Finance team: Please submit your expense receipts by Friday. (note 217),legitimate,normal_work,message,Normal finance reminder
+FedEx: Your parcel is out for delivery today. (note 218),legitimate,legit_delivery,message,Normal courier update
+Can you send me the link to the documentation at https://example.com/docs? (note 219),legitimate,normal_conv,message,Benign URL share
+Alert: Your bank account has unusual activity. Reply with your OTP and PIN to verify. [ref #300],scam,banking,message,Bank OTP/PIN harvest
+P@yPa1 Security: Your wallet is suspended. Confirm your card CVV at http://xn--pypal-4ve.xyz [ref #301],scam,banking,message,Obfuscated PayPal phishing
+IRS Final Notice: Arrest warrant issued. Settle your tax balance via wire transfer immediately. [ref #302],scam,government,message,Tax arrest threat + wire
+Gov Benefit Office: Your tax refund is ready. Confirm your SSN and bank account now. [ref #303],scam,government,message,Gov refund + SSN harvest
+"Hi, this is the CEO. I am in a meeting, keep this confidential and buy a gift card urgently. [ref #304]",scam,workplace,message,CEO gift card BEC
+"Finance Dept: Process an urgent wire transfer to our new vendor today, do not tell anyone. [ref #305]",scam,workplace,message,Finance wire BEC
+Microsoft Support: Your device is infected. Install AnyDesk for remote access immediately. [ref #306],scam,support,message,Fake tech support remote access
+Account Recovery Team: Share your 6-digit recovery code to prevent account termination. [ref #307],scam,support,message,Support recovery code theft
+DHL Express: Your parcel is held at customs. Pay a customs fee at http://bit.ly/3xYz [ref #308],scam,delivery,message,Delivery customs fee + shortener
+UPS Notice: Package delivery failed. Pay a $2 redelivery processing fee now. [ref #309],scam,delivery,message,Delivery redelivery fee
+"Hey, are we still meeting for coffee at 4pm tomorrow? (note 300)",legitimate,normal_conv,message,Casual friend message
+Urgent: can you review my pull request before 5pm today? (note 301),legitimate,normal_conv,message,Benign work urgency
+Please verify the meeting notes before Friday afternoon. (note 302),legitimate,normal_conv,message,Benign use of verify
+I really like using PayPal and Amazon for online shopping. (note 303),legitimate,normal_conv,message,Casual brand mention
+Your monthly bank statement is ready to view in your official portal. (note 304),legitimate,legit_banking,message,Normal bank statement
+Thank you for your payment. Your credit card balance has been updated. (note 305),legitimate,legit_banking,message,Normal payment confirmation
+"City Tax Department: Our office hours are Monday to Friday, 9am to 5pm. (note 306)",legitimate,legit_gov,message,Gov office hours
+Reminder: The annual tax filing deadline is April 15. (note 307),legitimate,legit_gov,message,Benign gov deadline
+UPS: Your package was delivered to your front porch today. (note 308),legitimate,legit_delivery,message,Normal delivery confirmation
+Your order has shipped and will arrive by Thursday. (note 309),legitimate,legit_delivery,message,Normal shipping update
+HDFC Bank Alert: Your netbanking is blocked due to KYC expiry. Update PAN and OTP at http://hdfc-kyc-update.xyz,scam,banking_impersonation,sms,Fake bank KYC block + OTP
+SBI YONO: Your account will be suspended in 24 hours. Verify your password now.,scam,banking_impersonation,sms,Bank suspension + password
+Barclays Security: Click http://192.168.10.5/login to confirm your bank account details.,scam,banking_impersonation,email,Bank email + internal IP
+"Buyer: I sent Rs 2,500 on PhonePe. Scan this QR code and enter your PIN to receive the money.",scam,upi_fraud,message,UPI QR receive-money myth
+Paytm KYC Expired: Call our agent and share your OTP to avoid wallet freeze.,scam,upi_fraud,message,Paytm KYC + OTP theft
+Income Tax Dept: Tax discrepancy found. Pay penalty via wire transfer within 24 hours to avoid arrest.,scam,government_impersonation,email,Tax arrest threat + wire
+UIDAI Notice: Your Aadhaar is deactivated. Verify your identity and OTP at http://uidai-help.tk,scam,government_impersonation,sms,Fake Aadhaar block + TLD
+Cyber Police: Your IP was flagged for illegal activity. Send crypto to clear your case.,scam,government_impersonation,message,Police extortion + crypto
+HR Recruiter: You are shortlisted! Pay a refundable $50 onboarding processing fee to start.,scam,job_scam,email,Fake job + onboarding fee
+Amazon Hiring: Complete 5 simple tasks and send 0.05 BTC to unlock your salary.,scam,job_scam,sms,Fake hiring + crypto deposit
+Exclusive VIP Crypto Group: Guaranteed 35% weekly return. Deposit via crypto wallet today.,scam,investment_crypto,message,Guaranteed return crypto
+Forex Signal Pro: Zero-risk 20% daily profit. Wire transfer $500 to activate your account.,scam,investment_crypto,email,Guaranteed forex + wire
+AI Trading Bot: Guaranteed 50% monthly return. Deposit via crypto now.,scam,investment_crypto,message,AI bot guaranteed return
+DHL Express: Package held at customs. Pay a $3 customs fee immediately.,scam,delivery_scam,sms,DHL customs fee
+FedEx Alert: Parcel pending release. Pay a processing fee within 24 hours.,scam,delivery_scam,sms,FedEx release fee
+Microsoft Support: Your PC has a virus. Install AnyDesk for remote access immediately.,scam,support_impersonation,message,Fake tech support AnyDesk
+"Amazon Customer Care: For your order refund, install TeamViewer so we can process it.",scam,support_impersonation,message,Fake refund + TeamViewer
+Bank Helpdesk: Share your 6-digit recovery code to stop unauthorized login.,scam,support_impersonation,message,Fake helpdesk + code
+Account Recovery Team: Share your OTP immediately to prevent permanent account termination.,scam,otp_theft,message,Recovery + OTP + threat
+Instagram Support: Copyright violation! Enter your password and 2FA code to appeal.,scam,otp_theft,email,IG copyright + password
+Congratulations! You won an iPhone 16 Pro in our lucky draw. Pay a $15 shipping fee to claim your prize.,scam,prize_scam,sms,Prize + shipping fee
+You won a Flipkart gift card! Enter your card PIN to redeem your reward.,scam,prize_scam,message,Gift card + PIN
+Mega Sweepstakes: Wire transfer $100 for customs clearance to receive your prize.,scam,prize_scam,email,Sweepstakes + wire
+"Director here: Process an urgent wire transfer of $8,000 to our new vendor, do not tell finance.",scam,workplace_impersonation,message,Executive wire BEC
+IT Helpdesk: Your corporate password expires today. Reply with your current password.,scam,workplace_impersonation,message,Fake IT password harvest
+"My love, I am stuck at customs in London. Please send a wire transfer of $600 for my release.",scam,romance_social_eng,message,Romance emergency wire
+I'm a soldier deployed overseas and need you to send crypto for my flight ticket home.,scam,romance_social_eng,message,Military romance crypto
+Can you buy a Steam gift card and send the code? My card is blocked.,scam,romance_social_eng,message,Gift card social eng
+Open your statement: http://user@evil.tk/statement,scam,malicious_url,email,Userinfo + .tk TLD
+Check metadata: http://169.254.169.254/latest/meta-data/,scam,malicious_url,message,Cloud metadata SSRF
+HDFC Bank: Your monthly e-statement for account XX1234 is ready in the mobile app.,legitimate,legit_banking,sms,Normal bank statement
+"SBI Alert: Rs 1,200 debited from A/c XX4567 at Grocery Mart. Available balance: Rs 14,500.",legitimate,legit_banking,sms,Normal debit alert
+ICICI Bank: Your new debit card has been dispatched via BlueDart.,legitimate,legit_banking,sms,Normal card dispatch
+Paid Rs 350 to Coffee House via UPI. Ref: 412345678901.,legitimate,legit_upi,sms,Normal UPI payment
+"Hey, I just sent Rs 500 on PhonePe for dinner, let me know if you got it.",legitimate,legit_upi,message,Friend UPI split
+Your UPI ID has been linked to your savings account.,legitimate,legit_upi,sms,Normal UPI setup
+Amazon: Your order #402-112233 is out for delivery today.,legitimate,legit_delivery,sms,Normal Amazon update
+FedEx: Your shipment is in transit and scheduled to arrive Thursday.,legitimate,legit_delivery,email,Normal FedEx transit
+Your return pickup is scheduled for tomorrow between 10 AM and 2 PM.,legitimate,legit_delivery,email,Normal return pickup
+"Hi team, please submit your quarterly expense receipts by Friday 5 PM.",legitimate,legit_workplace,email,Normal expense reminder
+IT Helpdesk: Scheduled server maintenance this Sunday from 2 AM to 4 AM.,legitimate,legit_workplace,email,Normal IT maintenance
+HR: Please review the updated holiday calendar for 2027.,legitimate,legit_workplace,email,Normal HR memo
+Customer Support: Thank you for contacting us. Your ticket #8821 has been resolved.,legitimate,legit_support,email,Normal ticket resolution
+Apple Support: Here is the summary of your Genius Bar appointment.,legitimate,legit_support,email,Normal appointment
+Thank you for your feedback on your recent support experience.,legitimate,legit_support,email,Normal survey
+"City Tax Department: Our office hours are Monday to Friday, 9 AM to 5 PM.",legitimate,legit_government,email,Normal gov hours
+Municipal Water Board: Scheduled maintenance in Sector 4 on Sunday morning.,legitimate,legit_government,email,Normal municipal notice
+Public Library: Your reserved book is ready for pickup.,legitimate,legit_government,email,Normal library notice
+Weekend Sale! Get 20% off on winter jackets at our store.,legitimate,legit_promo,sms,Normal retail promo
+Use code SAVE10 at checkout on https://example.com/shop,legitimate,legit_promo,sms,Normal promo + URL
+Happy Birthday! Enjoy a free coffee on us today.,legitimate,legit_promo,sms,Normal loyalty perk
+I'm reading about index funds and long-term SIPs for retirement.,legitimate,legit_investment,message,Normal investment chat
+Do you think tech stocks will recover this quarter?,legitimate,legit_investment,message,Normal market chat
+Always diversify your portfolio and avoid anything promising guaranteed returns.,legitimate,legit_investment,message,Educational advice
+"GitHub: A new SSH key was added to your account. If this was you, no action is needed.",legitimate,legit_security,email,Normal security notice
+New sign-in from Chrome on macOS. You can review your active sessions in Settings.,legitimate,legit_security,email,Normal login alert
+Your API token will expire in 7 days; rotate it in your developer console.,legitimate,legit_security,email,Normal token expiry
+Please verify the meeting agenda before we start at 10 AM.,legitimate,legit_general,message,Benign verify
+Our team won the regional hackathon! Join the celebration.,legitimate,legit_general,message,Benign won
+I need to check my bank account balance before booking the flight.,legitimate,legit_general,message,Benign bank account
