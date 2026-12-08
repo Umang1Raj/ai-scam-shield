@@ -44,6 +44,9 @@ export default function App() {
 
   // BYOK Gemini key: held strictly in React state (memory-only)
   const [byokKey, setByokKey] = useState<string | null>(null);
+  const [byokModel, setByokModel] = useState<string | null>(null);
+  const [byokCompatibleModels, setByokCompatibleModels] = useState<string[]>([]);
+  const [byokDiscoveredCount, setByokDiscoveredCount] = useState<number>(0);
   const [byokVerifying, setByokVerifying] = useState(false);
   const [byokError, setByokError] = useState<string | null>(null);
 
@@ -116,11 +119,11 @@ export default function App() {
     fetchCurrentUser()
       .then((u) => {
         setUser(u);
-        if (!u) setByokKey(null);
+        if (!u) clearByokState();
       })
       .catch(() => {
         setUser(null);
-        setByokKey(null);
+        clearByokState();
       })
       .finally(() => setAuthChecked(true));
   }, [loadHealth]);
@@ -154,7 +157,7 @@ export default function App() {
   const handleLogout = async () => {
     await logoutUser();
     setUser(null);
-    setByokKey(null);
+    clearByokState();
     setByokError(null);
     setAnalysisMode("standard");
     setResult(null);
@@ -162,14 +165,24 @@ export default function App() {
     setAuditItems([]);
   };
 
+  const clearByokState = () => {
+    setByokKey(null);
+    setByokModel(null);
+    setByokCompatibleModels([]);
+    setByokDiscoveredCount(0);
+  };
+
   const handleVerifyByokKey = async (rawKey: string) => {
     setByokVerifying(true);
     setByokError(null);
     try {
-      await verifyGeminiKey(rawKey);
+      const discovery = await verifyGeminiKey(rawKey);
       setByokKey(rawKey.trim());
+      setByokModel(discovery.selectedModel);
+      setByokCompatibleModels(discovery.compatibleModels);
+      setByokDiscoveredCount(discovery.discoveredCount);
     } catch (err) {
-      setByokKey(null);
+      clearByokState();
       setByokError(err instanceof Error ? err.message : "Key verification failed");
     } finally {
       setByokVerifying(false);
@@ -177,7 +190,7 @@ export default function App() {
   };
 
   const handleRemoveByokKey = () => {
-    setByokKey(null);
+    clearByokState();
     setByokError(null);
   };
 
@@ -200,7 +213,8 @@ export default function App() {
             byokKey,
             content.trim(),
             inputType,
-            deterministicRes
+            deterministicRes,
+            byokCompatibleModels.length > 0 ? byokCompatibleModels : byokModel || ""
           );
           setResult(deepRes);
         } catch (deepErr) {
@@ -243,6 +257,8 @@ export default function App() {
           content={content}
           analysisMode={analysisMode}
           byokVerified={Boolean(byokKey)}
+          byokModel={byokModel}
+          byokDiscoveredCount={byokDiscoveredCount}
           byokVerifying={byokVerifying}
           byokError={byokError}
           loading={analyzing}

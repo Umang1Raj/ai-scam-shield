@@ -21,6 +21,8 @@ interface AnalyzerPanelProps {
   content: string;
   analysisMode: AnalysisMode;
   byokVerified: boolean;
+  byokModel?: string | null;
+  byokDiscoveredCount?: number;
   byokVerifying: boolean;
   byokError: string | null;
   loading: boolean;
@@ -64,6 +66,8 @@ export function AnalyzerPanel({
   content,
   analysisMode,
   byokVerified,
+  byokModel = null,
+  byokDiscoveredCount = 0,
   byokVerifying,
   byokError,
   loading,
@@ -164,7 +168,7 @@ export function AnalyzerPanel({
               onClick={handleVerifyClick}
               disabled={byokVerifying || !keyInput.trim()}
             >
-              {byokVerifying ? "Verifying..." : "Verify & Enable"}
+              {byokVerifying ? "Discovering & testing..." : "Verify & Enable"}
             </button>
 
             {byokVerified && (
@@ -180,9 +184,27 @@ export function AnalyzerPanel({
             )}
           </div>
 
+          {byokVerified && byokModel && (
+            <p className="byok-note" style={{ marginTop: "0.5rem" }}>
+              Selected model: <strong>{byokModel}</strong> ({byokDiscoveredCount} compatible{" "}
+              {byokDiscoveredCount === 1 ? "model" : "models"} discovered)
+            </p>
+          )}
+
           {byokError && (
             <div className="error-banner" role="alert" style={{ marginTop: "0.65rem" }}>
-              {byokError}
+              <span>{byokError}</span>
+              {keyInput.trim() && (
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  style={{ marginLeft: "0.5rem" }}
+                  onClick={() => onVerifyByokKey(keyInput)}
+                  disabled={byokVerifying || loading}
+                >
+                  Retry Discovery
+                </button>
+              )}
             </div>
           )}
         </div>
