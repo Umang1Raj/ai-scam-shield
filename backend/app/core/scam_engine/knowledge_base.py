@@ -89,16 +89,25 @@ class ScamKnowledgeBaseMatcher:
             return []
 
         norm_text = _normalize_for_kb(text)
+        clauses = [c.strip() for c in re.split(r"[!?\n]+|(?<!\d)\.(?!\d)", norm_text) if c.strip()]
         matches: list[KnowledgeBaseMatch] = []
         for record in _load_compiled_records():
-            if any(pat.search(norm_text) for pat in record.exclude_patterns):
-                continue
+            if record.exclude_patterns:
+                active_clauses = [
+                    c for c in clauses
+                    if not any(pat.search(c) for pat in record.exclude_patterns)
+                ]
+                if not active_clauses:
+                    continue
+                eval_text = ". ".join(active_clauses)
+            else:
+                eval_text = norm_text
 
             matched_groups: dict[str, list[str]] = {}
             for group_name, patterns in record.indicators.items():
                 hits: list[str] = []
                 for pat in patterns:
-                    m = pat.search(norm_text)
+                    m = pat.search(eval_text)
                     if m:
                         hits.append(m.group(0))
                 if hits:

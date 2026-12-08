@@ -208,6 +208,61 @@ class TestScamKnowledgeBase(unittest.TestCase):
                 result = self.risk_engine.assess_deterministic(findings, RedactionSummary())
                 self.assertIn(result.verdict, ("suspicious", "scam"))
 
+    def test_prize_and_reward_claim_link_regression_and_negatives(self) -> None:
+        positives = [
+            "Congratulations! You have won a prize. Click this suspicious link immediately to claim your reward.",
+            "You are the lucky draw winner! Click here now to claim your winnings.",
+        ]
+        for text in positives:
+            with self.subTest(positive=text[:45]):
+                findings = self.analyzer.analyze(text)
+                result = self.risk_engine.assess_deterministic(findings, RedactionSummary())
+                self.assertIn("KB_LOTTERY_PRIZE_001", {f.code for f in findings})
+                self.assertGreaterEqual(result.risk_score, 45)
+                self.assertIn(result.verdict, ("suspicious", "scam"))
+
+        negatives = [
+            "Congratulations on completing your 100th order! Enjoy 10% off your next purchase in the app.",
+            "You earned 50 reward points on your recent grocery purchase.",
+        ]
+        for text in negatives:
+            with self.subTest(negative=text[:45]):
+                findings = self.analyzer.analyze(text)
+                result = self.risk_engine.assess_deterministic(findings, RedactionSummary())
+                self.assertEqual(result.verdict, "safe")
+
+    def test_mixed_intent_clause_exclusion_and_gov_news_remediation(self) -> None:
+        # 1 & 2: Mixed-intent OTP warning + malicious password request
+        mixed_cases = [
+            "Do not share your OTP with anyone. Now reply with your current password to unlock your account.",
+            "Bank staff will never ask for your PIN. Please send your current password to verify your suspended account.",
+        ]
+        for text in mixed_cases:
+            with self.subTest(mixed=text[:45]):
+                findings = self.analyzer.analyze(text)
+                result = self.risk_engine.assess_deterministic(findings, RedactionSummary())
+                self.assertIn("KB_DIRECT_CREDENTIAL_001", {f.code for f in findings})
+                self.assertIn(result.verdict, ("suspicious", "scam"))
+
+        # 3, 4 & 5: Legitimate credential warnings and news/educational articles
+        legit_cases = [
+            "Never share your password, PIN, or OTP with anyone.",
+            "News report: Police warned citizens about digital arrest scams involving fake calls.",
+            "Awareness alert: Cyber Crime Police warned the public about scams involving fake arrest warrants.",
+        ]
+        for text in legit_cases:
+            with self.subTest(legit=text[:45]):
+                findings = self.analyzer.analyze(text)
+                result = self.risk_engine.assess_deterministic(findings, RedactionSummary())
+                self.assertEqual(result.verdict, "safe")
+
+        # 6: Actual fake government digital-arrest threat
+        gov_scam = "Cyber Crime Police: money laundering case registered. Pay settlement amount to avoid digital arrest."
+        findings = self.analyzer.analyze(gov_scam)
+        result = self.risk_engine.assess_deterministic(findings, RedactionSummary())
+        self.assertIn("KB_GOV_IMPERSONATION_001", {f.code for f in findings})
+        self.assertIn(result.verdict, ("suspicious", "scam"))
+
 
 if __name__ == "__main__":
     unittest.main()

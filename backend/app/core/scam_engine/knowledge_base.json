@@ -243,7 +243,9 @@
       "required_combinations": [
         ["gov_authority", "coercion_or_fine"]
       ],
-      "exclude_patterns": [],
+      "exclude_patterns": [
+        "\\b(?:news\\s+report|warned\\s+(?:citizens|users|people|public)\\s+about|awareness\\s+(?:campaign|alert)|scams?\\s+involving)\\b"
+      ],
       "severity": "high",
       "example_suspicious_messages": [
         "Illustrative: This is Cyber Crime Police. A money laundering case is registered against your Aadhaar. Pay the settlement amount immediately to avoid arrest."
@@ -294,7 +296,8 @@
           "\\b(?:won|winner|lucky\\s+draw|lottery|jackpot|cash\\s+prize|congratulations|raffle|anniversary\\s+raffle)\\b"
         ],
         "claim_fee_or_details": [
-          "\\b(?:processing\\s+(?:fee|charge)|tax\\s+fee|gst\\s+processing|claim\\s+fee|send\\s+bank\\s+details|pay\\s+to\\s+claim|claim\\s+(?:your\\s+)?prize|release\\s+cheque|pay\\s+\\$\\d+\\s+shipping)\\b"
+          "\\b(?:processing\\s+(?:fee|charge)|tax\\s+fee|gst\\s+processing|claim\\s+fee|send\\s+bank\\s+details|pay\\s+to\\s+claim|claim\\s+(?:your\\s+)?(?:prize|reward|winnings)|release\\s+cheque|pay\\s+\\$\\d+\\s+shipping)\\b",
+          "\\bclick\\s+(?:here|this\\s+(?:suspicious\\s+)?link|the\\s+link|below)\\b.*\\bclaim\\b"
         ]
       },
       "required_combinations": [
